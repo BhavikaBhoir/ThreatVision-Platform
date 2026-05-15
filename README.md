@@ -89,6 +89,7 @@ This project was built as a **minor project** to demonstrate skills in:
 
 ## 📁 Project Structure
 ThreatVision/
+ThreatVision/
 ├── app.py                        ← Flask backend (routes + APIs)
 ├── requirements.txt
 ├── static/
@@ -104,16 +105,14 @@ ThreatVision/
 │       ├── ioc_feed.js           ← IOC table logic
 │       └── reports.js            ← Report generation
 └── templates/
-├── base.html                 ← Sidebar + topbar layout
-├── login.html                ← Login page
-├── dashboard.html            ← Main dashboard
-├── cve_feed.html             ← CVE feed page
-├── ip_checker.html           ← IP checker page
-├── domain_checker.html       ← Domain checker page
-├── ioc_feed.html             ← IOC feed page
-└── reports.html              ← Reports page
-
----
+    ├── base.html                 ← Sidebar + topbar layout
+    ├── login.html                ← Login page
+    ├── dashboard.html            ← Main dashboard
+    ├── cve_feed.html             ← CVE feed page
+    ├── ip_checker.html           ← IP checker page
+    ├── domain_checker.html       ← Domain checker page
+    ├── ioc_feed.html             ← IOC feed page
+    └── reports.html              ← Reports page
 
 ## ⚙️ Installation & Setup
 
