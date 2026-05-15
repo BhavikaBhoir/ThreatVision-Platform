@@ -197,4 +197,4 @@ This project is licensed under the **MIT License** — free to use for education
 
 ---
 
-<p align="center">Made with ❤️ by <b>Bhavika Bhoir</b> & <b>Samyak Jadhav</b></p
+<p align="center">Made by <b>Bhavika Bhoir</b> & <b>Samyak Jadhav</b></p
