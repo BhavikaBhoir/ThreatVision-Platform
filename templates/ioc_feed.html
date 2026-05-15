@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}IOC Feed — ThreatVision{% endblock %}
+{% block page_title %}IOC Feed{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">🛡️ ThreatVision <span>/ IOC Feed</span></div>
+  <h1>Indicators of Compromise Feed</h1>
+  <p>Live IOC intelligence — IPs, domains, hashes, and URLs linked to attacks</p>
+</div>
+
+<div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+  <div class="stat-card accent">
+    <div class="stat-label">IPs</div>
+    <div class="stat-value c-cyan" id="count-ip">—</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-label">Domains</div>
+    <div class="stat-value c-cyan" id="count-domain">—</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-label">Hashes</div>
+    <div class="stat-value c-cyan" id="count-hash">—</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-label">URLs</div>
+    <div class="stat-value c-cyan" id="count-url">—</div>
+  </div>
+</div>
+
+<div class="search-row">
+  <input type="text" class="tv-input" id="ioc-search" placeholder="🔍  Search IOCs by value, threat type, or tag...">
+</div>
+
+<div class="filter-pills">
+  <span class="pill active" data-filter="ALL">All Types</span>
+  <span class="pill" data-filter="IP">🌐 IP Address</span>
+  <span class="pill" data-filter="DOMAIN">🔗 Domain</span>
+  <span class="pill" data-filter="HASH">🔑 Hash</span>
+  <span class="pill" data-filter="URL">🔗 URL</span>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="ct-icon">📡</span> IOC Intelligence Feed</div>
+  <div style="overflow-x:auto">
+    <table class="tv-table">
+      <thead>
+        <tr>
+          <th>Type</th>
+          <th>Indicator</th>
+          <th>Threat</th>
+          <th>Confidence</th>
+          <th>Tags</th>
+          <th>Date</th>
+        </tr>
+      </thead>
+      <tbody id="ioc-tbody">
+        <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)"><span class="spinner"></span> Loading IOCs...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/ioc_feed.js"></script>
+{% endblock %}

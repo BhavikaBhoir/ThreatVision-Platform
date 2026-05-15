@@ -1,0 +1,117 @@
+{% extends "base.html" %}
+{% block title %}Reports — ThreatVision{% endblock %}
+{% block page_title %}Threat Reports{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">🛡️ ThreatVision <span>/ Reports</span></div>
+  <h1>Threat Intelligence Reports</h1>
+  <p>Generate, download and export threat intelligence reports</p>
+</div>
+
+<!-- Report Types -->
+<div class="grid-2">
+  <div class="report-card">
+    <div class="report-icon">📊</div>
+    <div class="report-meta">
+      <div class="rt">Full Threat Intelligence Report</div>
+      <div class="rd">CVEs + IOCs + Stats + Recommendations — Complete SOC report</div>
+    </div>
+    <div class="report-actions">
+      <button class="tv-btn gen-report-btn" data-type="full">⚡ Generate</button>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-icon">📋</div>
+    <div class="report-meta">
+      <div class="rt">Executive Summary</div>
+      <div class="rd">High-level threat overview for management and stakeholders</div>
+    </div>
+    <div class="report-actions">
+      <button class="tv-btn gen-report-btn" data-type="executive">⚡ Generate</button>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-icon">🔓</div>
+    <div class="report-meta">
+      <div class="rt">CVE Vulnerability Report</div>
+      <div class="rd">Focused vulnerability analysis with CVSS scores and patch priorities</div>
+    </div>
+    <div class="report-actions">
+      <button class="tv-btn gen-report-btn" data-type="cve">⚡ Generate</button>
+    </div>
+  </div>
+
+  <div class="report-card">
+    <div class="report-icon">📡</div>
+    <div class="report-meta">
+      <div class="rt">IOC Threat Feed Report</div>
+      <div class="rd">All active indicators of compromise with confidence scores</div>
+    </div>
+    <div class="report-actions">
+      <button class="tv-btn gen-report-btn" data-type="ioc">⚡ Generate</button>
+    </div>
+  </div>
+</div>
+
+<!-- Generated Report Output -->
+<div class="generated-report" id="generated-section">
+  <div class="gr-header">
+    <div style="display:flex;align-items:center;justify-content:space-between">
+      <div>
+        <h2>—</h2>
+        <div class="gr-meta">—</div>
+      </div>
+      <div style="display:flex;gap:10px">
+        <button class="tv-btn secondary" id="download-json-btn">⬇ JSON</button>
+        <button class="tv-btn" id="download-pdf-btn">⬇ Download Report</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Executive Summary Stats -->
+  <div class="gr-section">
+    <h3>// EXECUTIVE SUMMARY</h3>
+    <div class="stats-grid" style="grid-template-columns:repeat(4,1fr)">
+      <div class="stat-card accent"><div class="stat-label">Total Threats</div><div class="stat-value c-cyan" id="gr-total">—</div></div>
+      <div class="stat-card critical"><div class="stat-label">Critical</div><div class="stat-value c-red" id="gr-critical">—</div></div>
+      <div class="stat-card accent"><div class="stat-label">New CVEs</div><div class="stat-value c-cyan" id="gr-cves">—</div></div>
+      <div class="stat-card accent"><div class="stat-label">Active IOCs</div><div class="stat-value c-cyan" id="gr-iocs">—</div></div>
+    </div>
+  </div>
+
+  <!-- Top CVEs -->
+  <div class="gr-section">
+    <h3>// TOP VULNERABILITIES</h3>
+    <div class="card">
+      <table class="tv-table">
+        <thead><tr><th>CVE ID</th><th>Description</th><th>Severity</th><th>CVSS</th></tr></thead>
+        <tbody id="gr-cves-list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Top IOCs -->
+  <div class="gr-section">
+    <h3>// TOP INDICATORS OF COMPROMISE</h3>
+    <div class="card">
+      <table class="tv-table">
+        <thead><tr><th>Type</th><th>Indicator</th><th>Threat</th><th>Confidence</th></tr></thead>
+        <tbody id="gr-iocs-list"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Recommendations -->
+  <div class="gr-section">
+    <h3>// RECOMMENDATIONS</h3>
+    <div id="gr-recs"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/reports.js"></script>
+{% endblock %}

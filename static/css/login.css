@@ -1,0 +1,226 @@
+/* ─── Login Page ──────────────────────────────────────────────────────────── */
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Exo+2:wght@300;400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  --bg-deep:   #040810;
+  --bg-dark:   #080f1c;
+  --bg-card:   #0c1628;
+  --border:    #1a3050;
+  --accent:    #00d4ff;
+  --accent2:   #0090cc;
+  --red:       #ff3d5a;
+  --text:      #e0eeff;
+  --muted:     #4a6990;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  min-height: 100vh;
+  background: var(--bg-deep);
+  color: var(--text);
+  font-family: 'Exo 2', sans-serif;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  position: relative;
+}
+
+/* ─── Background Grid ─── */
+.bg-grid {
+  position: fixed; inset: 0;
+  background-image:
+    linear-gradient(rgba(0,212,255,.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0,212,255,.03) 1px, transparent 1px);
+  background-size: 40px 40px;
+  pointer-events: none;
+}
+
+/* ─── Orbs ─── */
+.orb {
+  position: fixed;
+  border-radius: 50%;
+  filter: blur(80px);
+  opacity: .15;
+  pointer-events: none;
+}
+.orb-1 { width: 500px; height: 500px; background: var(--accent); top: -200px; right: -100px; }
+.orb-2 { width: 400px; height: 400px; background: #8b00ff; bottom: -150px; left: -100px; }
+.orb-3 { width: 300px; height: 300px; background: var(--red); top: 50%; left: 50%; transform: translate(-50%,-50%); opacity: .06; }
+
+/* ─── Scan Line ─── */
+.scanline {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(0,212,255,.6), transparent);
+  animation: scanline 4s linear infinite;
+  pointer-events: none;
+}
+@keyframes scanline { from{top:-2px} to{top:100vh} }
+
+/* ─── Login Box ─── */
+.login-container {
+  position: relative;
+  z-index: 10;
+  width: 440px;
+}
+
+.login-logo {
+  text-align: center;
+  margin-bottom: 32px;
+}
+.logo-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, rgba(0,212,255,.2), rgba(0,144,204,.1));
+  border: 1px solid rgba(0,212,255,.3);
+  border-radius: 16px;
+  font-size: 28px;
+  margin-bottom: 12px;
+  box-shadow: 0 0 40px rgba(0,212,255,.2);
+  animation: badge-pulse 3s ease infinite;
+}
+@keyframes badge-pulse { 0%,100%{box-shadow:0 0 40px rgba(0,212,255,.2)} 50%{box-shadow:0 0 60px rgba(0,212,255,.4)} }
+
+.login-logo h1 {
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 28px;
+  letter-spacing: 3px;
+}
+.login-logo h1 span { color: var(--accent); }
+.login-logo p { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--muted); letter-spacing: 2px; margin-top: 4px; }
+
+.login-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 36px;
+  position: relative;
+  overflow: hidden;
+}
+.login-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+}
+
+.login-card h2 {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 20px;
+  font-weight: 600;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+.login-card .subtitle { font-size: 12px; color: var(--muted); font-family: 'Share Tech Mono', monospace; margin-bottom: 28px; }
+
+.form-group { margin-bottom: 18px; }
+.form-group label { display: block; font-size: 11px; color: var(--muted); font-family: 'Share Tech Mono', monospace; letter-spacing: 1px; margin-bottom: 8px; text-transform: uppercase; }
+
+.input-wrap { position: relative; }
+.input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-size: 15px; color: var(--muted); pointer-events: none; }
+
+.login-input {
+  width: 100%;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 13px 16px 13px 42px;
+  color: var(--text);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  outline: none;
+  transition: border-color .2s, box-shadow .2s;
+}
+.login-input:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(0,212,255,.1); }
+.login-input::placeholder { color: #2a4a70; }
+
+.login-btn {
+  width: 100%;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--accent), var(--accent2));
+  color: #000;
+  font-family: 'Rajdhani', sans-serif;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 2px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  margin-top: 8px;
+  transition: all .2s;
+  position: relative;
+  overflow: hidden;
+}
+.login-btn::before {
+  content: '';
+  position: absolute;
+  top: 0; left: -100%;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,.2), transparent);
+  transition: left .5s;
+}
+.login-btn:hover::before { left: 100%; }
+.login-btn:hover { filter: brightness(1.1); box-shadow: 0 4px 24px rgba(0,212,255,.4); }
+.login-btn:disabled { opacity: .6; cursor: not-allowed; }
+
+.login-error {
+  background: rgba(255,61,90,.1);
+  border: 1px solid rgba(255,61,90,.3);
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12px;
+  color: var(--red);
+  margin-bottom: 16px;
+  display: none;
+  font-family: 'Share Tech Mono', monospace;
+}
+.login-error.show { display: block; animation: shake .3s ease; }
+@keyframes shake { 0%,100%{transform:translateX(0)} 25%{transform:translateX(-6px)} 75%{transform:translateX(6px)} }
+
+.demo-creds {
+  margin-top: 24px;
+  padding: 14px;
+  background: var(--bg-dark);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: var(--muted);
+}
+.demo-creds .dc-title { color: var(--accent); letter-spacing: 1px; margin-bottom: 6px; font-size: 10px; }
+.demo-creds .dc-row { display: flex; justify-content: space-between; padding: 2px 0; }
+.demo-creds .dc-val { color: var(--text); }
+
+.login-footer {
+  text-align: center;
+  margin-top: 20px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.security-badges {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin-top: 16px;
+}
+.sec-badge {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: var(--muted);
+  padding: 4px 10px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: var(--bg-dark);
+}

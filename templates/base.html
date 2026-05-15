@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}ThreatVision Platform{% endblock %}</title>
+  <link rel="stylesheet" href="/static/css/style.css">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+<div class="app-shell">
+
+  <!-- ── Sidebar ── -->
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <div class="logo-mark">
+        <div class="logo-icon">🛡️</div>
+        <div>
+          <div class="logo-text">Threat<span>Vision</span></div>
+          <div class="logo-sub">INTELLIGENCE PLATFORM</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Main</div>
+      <a href="/dashboard"      class="nav-link"><span class="icon">📊</span> Dashboard</a>
+      <a href="/cve-feed"       class="nav-link"><span class="icon">🔓</span> CVE Feed <span class="nav-badge">NEW</span></a>
+      <a href="/ioc-feed"       class="nav-link"><span class="icon">📡</span> IOC Feed</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Investigation</div>
+      <a href="/ip-checker"     class="nav-link"><span class="icon">🌐</span> IP Checker</a>
+      <a href="/domain-checker" class="nav-link"><span class="icon">🔎</span> Domain Checker</a>
+    </div>
+
+    <div class="sidebar-section">
+      <div class="sidebar-section-label">Reporting</div>
+      <a href="/reports"        class="nav-link"><span class="icon">📋</span> Reports</a>
+    </div>
+
+    <div class="sidebar-footer">
+      <div class="user-chip">
+        <div class="user-avatar">{{ user[0] | upper }}</div>
+        <div class="user-info">
+          <div class="name">{{ user }}</div>
+          <div class="role">{{ role }}</div>
+        </div>
+        <a href="/logout" class="logout-btn" title="Logout">⏻</a>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ── Top Bar ── -->
+  <header class="topbar">
+    <div class="topbar-title">{% block page_title %}Dashboard{% endblock %}</div>
+    <div class="topbar-status">
+      <div class="status-dot"></div>
+      LIVE FEED ACTIVE
+    </div>
+    <div class="topbar-time" id="tv-clock"></div>
+  </header>
+
+  <!-- ── Main ── -->
+  <main class="main-content">
+    <div class="page-content page-enter">
+      {% block content %}{% endblock %}
+    </div>
+  </main>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="/static/js/main.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

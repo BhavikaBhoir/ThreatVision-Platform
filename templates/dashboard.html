@@ -1,0 +1,102 @@
+{% extends "base.html" %}
+{% block title %}Dashboard — ThreatVision{% endblock %}
+{% block page_title %}Threat Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">🛡️ ThreatVision <span>/ Dashboard</span></div>
+  <h1>Threat Intelligence Overview</h1>
+  <p>Real-time cybersecurity monitoring &amp; threat analytics</p>
+</div>
+
+<!-- ── Stat Cards ── -->
+<div class="stats-grid">
+  <div class="stat-card accent">
+    <div class="stat-label">Total Threats</div>
+    <div class="stat-value c-cyan" id="stat-total">—</div>
+    <div class="stat-delta up">↑ 8.3% vs last week</div>
+  </div>
+  <div class="stat-card critical">
+    <div class="stat-label">Critical</div>
+    <div class="stat-value c-red" id="stat-critical">—</div>
+    <div class="stat-delta up">↑ 3 new today</div>
+  </div>
+  <div class="stat-card high">
+    <div class="stat-label">High</div>
+    <div class="stat-value c-orange" id="stat-high">—</div>
+    <div class="stat-delta up">↑ 12 new today</div>
+  </div>
+  <div class="stat-card medium">
+    <div class="stat-label">Medium</div>
+    <div class="stat-value c-yellow" id="stat-medium">—</div>
+    <div class="stat-delta down">↓ 5 resolved</div>
+  </div>
+</div>
+
+<div class="stats-grid">
+  <div class="stat-card low">
+    <div class="stat-label">Low</div>
+    <div class="stat-value c-green" id="stat-low">—</div>
+    <div class="stat-delta down">↓ 22 resolved</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-label">New CVEs Today</div>
+    <div class="stat-value c-cyan" id="stat-cves">—</div>
+    <div class="stat-delta">Fetched from NVD</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-label">Active IOCs</div>
+    <div class="stat-value c-cyan" id="stat-iocs">—</div>
+    <div class="stat-delta">Across all feeds</div>
+  </div>
+  <div class="stat-card accent">
+    <div class="stat-label">Blocked IPs</div>
+    <div class="stat-value c-cyan" id="stat-blocked">—</div>
+    <div class="stat-delta up">↑ 142 today</div>
+  </div>
+</div>
+
+<!-- ── Charts Row 1 ── -->
+<div class="grid-31">
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">📈</span> Threat Detection Trend (42 Days)</div>
+    <div style="height:220px"><canvas id="trend-chart"></canvas></div>
+  </div>
+  <div class="card">
+    <div class="card-title"><span class="ct-icon">🥧</span> Threat Types</div>
+    <div style="height:220px"><canvas id="type-chart"></canvas></div>
+  </div>
+</div>
+
+<!-- ── Charts Row 2 ── -->
+<div class="card" style="margin-bottom:20px">
+  <div class="card-title"><span class="ct-icon">📊</span> Severity History — Last 7 Days</div>
+  <div style="height:220px"><canvas id="history-chart"></canvas></div>
+</div>
+
+<!-- ── Quick Actions ── -->
+<div class="grid-3">
+  <div class="card" style="text-align:center">
+    <div style="font-size:36px;margin-bottom:10px">🔍</div>
+    <div style="font-weight:600;margin-bottom:6px">IP Reputation</div>
+    <p style="color:var(--text-muted);font-size:12px;margin-bottom:14px">Check if an IP is malicious or part of a botnet</p>
+    <a href="/ip-checker" class="tv-btn" style="text-decoration:none">Scan IP</a>
+  </div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:36px;margin-bottom:10px">🌐</div>
+    <div style="font-weight:600;margin-bottom:6px">Domain Analysis</div>
+    <p style="color:var(--text-muted);font-size:12px;margin-bottom:14px">Analyze domain for phishing, malware, spam</p>
+    <a href="/domain-checker" class="tv-btn" style="text-decoration:none">Analyze Domain</a>
+  </div>
+  <div class="card" style="text-align:center">
+    <div style="font-size:36px;margin-bottom:10px">📋</div>
+    <div style="font-weight:600;margin-bottom:6px">Generate Report</div>
+    <p style="color:var(--text-muted);font-size:12px;margin-bottom:14px">Export threat intelligence reports in PDF/JSON</p>
+    <a href="/reports" class="tv-btn" style="text-decoration:none">Go to Reports</a>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/dashboard.js"></script>
+{% endblock %}

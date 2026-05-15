@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block title %}CVE Feed — ThreatVision{% endblock %}
+{% block page_title %}CVE Feed{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">🛡️ ThreatVision <span>/ CVE Feed</span></div>
+  <h1>CVE Vulnerability Feed</h1>
+  <p>Latest Common Vulnerabilities and Exposures — updated continuously</p>
+</div>
+
+<div class="search-row">
+  <input type="text" class="tv-input" id="cve-search" placeholder="🔍  Search CVE ID, description, vendor...">
+</div>
+
+<div class="filter-pills">
+  <span class="pill active" data-filter="ALL">All Severities</span>
+  <span class="pill" data-filter="CRITICAL">🔴 Critical</span>
+  <span class="pill" data-filter="HIGH">🟠 High</span>
+  <span class="pill" data-filter="MEDIUM">🟡 Medium</span>
+  <span class="pill" data-filter="LOW">🟢 Low</span>
+</div>
+
+<div class="card">
+  <div class="card-title"><span class="ct-icon">🔓</span> Vulnerability Feed</div>
+  <div style="overflow-x:auto">
+    <table class="tv-table">
+      <thead>
+        <tr>
+          <th>CVE ID</th>
+          <th>Description</th>
+          <th>Severity</th>
+          <th>CVSS Score</th>
+          <th>Vendor / Product</th>
+          <th>Published</th>
+        </tr>
+      </thead>
+      <tbody id="cve-tbody">
+        <tr><td colspan="6" style="text-align:center;padding:40px;color:var(--text-muted)"><span class="spinner"></span> Loading CVEs...</td></tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/cve_feed.js"></script>
+{% endblock %}

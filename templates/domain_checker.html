@@ -1,0 +1,83 @@
+{% extends "base.html" %}
+{% block title %}Domain Checker — ThreatVision{% endblock %}
+{% block page_title %}Domain Reputation Checker{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">🛡️ ThreatVision <span>/ Domain Checker</span></div>
+  <h1>Domain Reputation Checker</h1>
+  <p>Analyze any domain for phishing, malware, spam and other threats</p>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-title"><span class="ct-icon">🔎</span> Domain Lookup</div>
+  <div class="search-row">
+    <input type="text" class="tv-input" id="domain-input" placeholder="Enter domain  (e.g. malware-cdn.ru)">
+    <button class="tv-btn" id="check-btn">🔍 Analyze Domain</button>
+  </div>
+  <div style="margin-top:12px">
+    <span style="font-size:12px;color:var(--text-muted);font-family:'Share Tech Mono',monospace">QUICK TEST: </span>
+    <span class="demo-domain tag" data-domain="malware-cdn.ru" style="cursor:pointer;margin-left:6px">malware-cdn.ru</span>
+    <span class="demo-domain tag" data-domain="login-microsofft.com" style="cursor:pointer">login-microsofft.com</span>
+    <span class="demo-domain tag" data-domain="google.com" style="cursor:pointer">google.com</span>
+    <span class="demo-domain tag" data-domain="phish-bank.xyz" style="cursor:pointer">phish-bank.xyz</span>
+  </div>
+</div>
+
+<div class="result-panel" id="result-panel">
+  <div id="res-mock" style="display:none;padding:8px 14px;background:rgba(255,196,0,.1);border:1px solid rgba(255,196,0,.3);border-radius:6px;font-size:12px;color:var(--medium);font-family:'Share Tech Mono',monospace;margin-bottom:16px">
+    ⚠️ DEMO MODE — Add a real VirusTotal API key in app.py for live results
+  </div>
+
+  <div class="result-header">
+    <div class="result-icon" id="res-icon">❓</div>
+    <div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:18px;margin-bottom:4px" id="res-domain">—</div>
+      <div id="res-verdict">—</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-size:12px;color:var(--text-muted);font-family:'Share Tech Mono',monospace;margin-bottom:6px">THREAT SCORE</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:24px;font-weight:700" id="res-score-val">0%</div>
+      <div class="score-meter" style="width:160px">
+        <div class="score-fill safe" id="score-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid-2" style="margin-bottom:20px">
+    <div class="result-details">
+      <div class="result-item"><div class="ri-label">Malicious Engines</div><div class="ri-value c-red" id="res-malicious" style="color:var(--critical)">—</div></div>
+      <div class="result-item"><div class="ri-label">Suspicious Engines</div><div class="ri-value" id="res-suspicious" style="color:var(--medium)">—</div></div>
+      <div class="result-item"><div class="ri-label">Total Engines</div><div class="ri-value" id="res-total">—</div></div>
+    </div>
+    <div style="height:180px"><canvas id="engine-chart"></canvas></div>
+  </div>
+
+  <div>
+    <div style="font-size:11px;color:var(--text-muted);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:8px">CATEGORIES</div>
+    <div id="res-categories"></div>
+  </div>
+</div>
+
+<div class="grid-3" style="margin-top:20px">
+  <div class="card">
+    <div style="font-size:28px;margin-bottom:8px">🎣</div>
+    <div style="font-weight:600;margin-bottom:4px">Phishing Detection</div>
+    <p style="font-size:12px;color:var(--text-muted)">Identifies fake login pages, credential harvesting sites and brand impersonation.</p>
+  </div>
+  <div class="card">
+    <div style="font-size:28px;margin-bottom:8px">🦠</div>
+    <div style="font-weight:600;margin-bottom:4px">Malware Hosting</div>
+    <p style="font-size:12px;color:var(--text-muted)">Detects domains serving malware payloads, drive-by downloads, and exploit kits.</p>
+  </div>
+  <div class="card">
+    <div style="font-size:28px;margin-bottom:8px">📧</div>
+    <div style="font-weight:600;margin-bottom:4px">Spam Reputation</div>
+    <p style="font-size:12px;color:var(--text-muted)">Checks domain against spam blacklists and email abuse databases.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/domain_checker.js"></script>
+{% endblock %}

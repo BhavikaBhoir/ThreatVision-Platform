@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+{% block title %}IP Checker — ThreatVision{% endblock %}
+{% block page_title %}IP Reputation Checker{% endblock %}
+
+{% block content %}
+<div class="page-header">
+  <div class="breadcrumb">🛡️ ThreatVision <span>/ IP Checker</span></div>
+  <h1>IP Reputation Checker</h1>
+  <p>Check if an IP address is malicious, suspicious, or part of a botnet</p>
+</div>
+
+<div class="card" style="margin-bottom:20px">
+  <div class="card-title"><span class="ct-icon">🌐</span> IP Address Lookup</div>
+  <div class="search-row">
+    <input type="text" class="tv-input" id="ip-input" placeholder="Enter IP address  (e.g. 185.220.101.45)">
+    <button class="tv-btn" id="check-btn">🔍 Scan IP</button>
+  </div>
+
+  <div style="margin-top:12px">
+    <span style="font-size:12px;color:var(--text-muted);font-family:'Share Tech Mono',monospace">QUICK TEST: </span>
+    <span class="demo-ip tag" data-ip="185.220.101.45" style="cursor:pointer;margin-left:6px">185.220.101.45</span>
+    <span class="demo-ip tag" data-ip="91.108.4.203"   style="cursor:pointer">91.108.4.203</span>
+    <span class="demo-ip tag" data-ip="8.8.8.8"        style="cursor:pointer">8.8.8.8 (Google)</span>
+    <span class="demo-ip tag" data-ip="1.1.1.1"        style="cursor:pointer">1.1.1.1 (Cloudflare)</span>
+  </div>
+</div>
+
+<!-- Result Panel -->
+<div class="result-panel" id="result-panel">
+  <div id="res-mock" style="display:none;padding:8px 14px;background:rgba(255,196,0,.1);border:1px solid rgba(255,196,0,.3);border-radius:6px;font-size:12px;color:var(--medium);font-family:'Share Tech Mono',monospace;margin-bottom:16px">
+    ⚠️ DEMO MODE — Add a real AbuseIPDB API key in app.py for live results
+  </div>
+
+  <div class="result-header">
+    <div class="result-icon" id="res-icon">❓</div>
+    <div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:18px;margin-bottom:4px" id="res-ip">—</div>
+      <div id="res-verdict">—</div>
+    </div>
+    <div style="margin-left:auto;text-align:right">
+      <div style="font-size:12px;color:var(--text-muted);font-family:'Share Tech Mono',monospace;margin-bottom:6px">ABUSE CONFIDENCE</div>
+      <div style="font-family:'Share Tech Mono',monospace;font-size:24px;font-weight:700" id="res-score-val">0%</div>
+      <div class="score-meter" style="width:160px">
+        <div class="score-fill safe" id="score-fill" style="width:0%"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="result-details" style="margin-bottom:20px">
+    <div class="result-item"><div class="ri-label">Country</div><div class="ri-value" id="res-country">—</div></div>
+    <div class="result-item"><div class="ri-label">ISP / Org</div><div class="ri-value" id="res-isp">—</div></div>
+    <div class="result-item"><div class="ri-label">Total Reports</div><div class="ri-value" id="res-reports">—</div></div>
+    <div class="result-item"><div class="ri-label">Last Reported</div><div class="ri-value" id="res-last">—</div></div>
+  </div>
+
+  <div>
+    <div style="font-size:11px;color:var(--text-muted);font-family:'Share Tech Mono',monospace;letter-spacing:1px;margin-bottom:8px">THREAT TAGS</div>
+    <div id="res-tags"></div>
+  </div>
+</div>
+
+<!-- Info Cards -->
+<div class="grid-3" style="margin-top:20px">
+  <div class="card">
+    <div style="font-size:28px;margin-bottom:8px">🔴</div>
+    <div style="font-weight:600;margin-bottom:4px">Malicious</div>
+    <p style="font-size:12px;color:var(--text-muted)">Abuse confidence &gt; 50%. Confirmed C2, brute-force, or attack source. Block immediately.</p>
+  </div>
+  <div class="card">
+    <div style="font-size:28px;margin-bottom:8px">🟡</div>
+    <div style="font-weight:600;margin-bottom:4px">Suspicious</div>
+    <p style="font-size:12px;color:var(--text-muted)">Abuse confidence 20–50%. Some reports of scanning or suspicious activity. Monitor closely.</p>
+  </div>
+  <div class="card">
+    <div style="font-size:28px;margin-bottom:8px">🟢</div>
+    <div style="font-weight:600;margin-bottom:4px">Clean</div>
+    <p style="font-size:12px;color:var(--text-muted)">Abuse confidence &lt; 20%. No significant reports. Likely a legitimate IP address.</p>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="/static/js/ip_checker.js"></script>
+{% endblock %}
