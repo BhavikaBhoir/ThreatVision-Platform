@@ -15,7 +15,7 @@
 | Name | GitHub |
 |------|--------|
 | **Bhavika Bhoir** | [@BhavikaBhoir](https://github.com/BhavikaBhoir)
-| **Samyak Jadhav** | — [@SamyakJadhav](https://github.com/samyaksantoshjadhav-oss)
+| **Samyak Jadhav** | [@SamyakJadhav](https://github.com/samyaksantoshjadhav-oss)
 ---
 
 ## 📌 About The Project
