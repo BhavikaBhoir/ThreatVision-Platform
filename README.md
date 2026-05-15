@@ -88,7 +88,7 @@ This project was built as a **minor project** to demonstrate skills in:
 ---
 
 ## 📁 Project Structure
-ThreatVision/
+```ThreatVision/
 ThreatVision/
 ├── app.py                        ← Flask backend (routes + APIs)
 ├── requirements.txt
@@ -113,7 +113,7 @@ ThreatVision/
     ├── domain_checker.html       ← Domain checker page
     ├── ioc_feed.html             ← IOC feed page
     └── reports.html              ← Reports page
-
+```
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the repository
